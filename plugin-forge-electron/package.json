@@ -1,0 +1,20 @@
+{
+  "name": "plugin-forge-electron",
+  "version": "1.2.0",
+  "private": true,
+  "description": "PluginForge 插件工坊 - Electron + Vue 3 + zui",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "build:ui": "vite build --config vite.config.mjs",
+    "start": "electron ."
+  },
+  "dependencies": {
+    "@kawayilab/zui": "1.1.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.1",
+    "electron": "45.8.2",
+    "vite": "^7.0.0"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "markdown-reader",
+  "name": "Markdown 阅读器",
+  "version": "1.0.0",
+  "description": "打开本地 Markdown 文件，渲染标题、表格、代码块与图片，支持目录跳转、源码切换、字号缩放和深浅色。",
+  "author": "PluginForge",
+  "entry": "plugin:Plugin",
+  "icon": "book",
+  "category": "阅读工具"
+}

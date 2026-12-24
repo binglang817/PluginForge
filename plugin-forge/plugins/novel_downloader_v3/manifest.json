@@ -1,0 +1,10 @@
+{
+  "id": "novel-downloader-v3",
+  "name": "轻小说下载器 V3",
+  "version": "0.1.0",
+  "description": "使用 CopyManga 官方接口下载，支持书名、pathWord 和多种链接；下载更快，插图统一放在每卷末尾。",
+  "author": "PluginForge",
+  "entry": "plugin:Plugin",
+  "icon": "book",
+  "category": "内容抓取"
+}

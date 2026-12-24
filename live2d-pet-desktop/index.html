@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大肥鱼 Live2D 桌宠</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{
+  "imports": {
+    "pixi.js": "/vendor/pixi.mjs",
+    "untitled-pixi-live2d-engine/cubism": "/vendor/cubism.es.js"
+  }
+}
+</script>
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="bubble" class="bubble hidden"></div>
+  <div id="fx"></div>
+  <script src="/vendor/live2dcubismcore.min.js"></script>
+  <script type="module" src="./renderer.js"></script>
+</body>
+</html>

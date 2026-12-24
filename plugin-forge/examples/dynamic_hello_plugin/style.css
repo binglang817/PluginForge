@@ -1,0 +1,10 @@
+.hello-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px solid #ffde00;
+  border-radius: 999px;
+  color: #ffde00;
+  font-size: 11px;
+  vertical-align: middle;
+}

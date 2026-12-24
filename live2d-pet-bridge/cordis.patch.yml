@@ -1,0 +1,4 @@
+# live2d-pet-bridge: 把 DSH 会话状态写到 ~/.dsh/live2d/status.json，供大肥鱼 Live2D 桌面小窗读取。
+- insert:
+    - id: live2d-pet-bridge
+      name: '@local/live2d-pet-bridge'

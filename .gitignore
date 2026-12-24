@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output
+renderer_dist/
+dist_backend/
+build_backend/
+build/
+dist/
+selftest-onedir/
+
+# Python / test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Logs and local test output
+*.log
+v2-verify.py
+
+# User data and local runtimes
+data/
+runtime/
+plugin-forge/runtime/
+plugin-forge/data/
+
+# Large Live2D runtime/model (available in the release zip)
+plugin-forge/plugins/live2d_pet/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

@@ -1,0 +1,10 @@
+{
+  "id": "bot-console",
+  "name": "Bot 控制台",
+  "version": "1.0.0",
+  "description": "查看 AstrBot、SnowCat QQ 客户端、OneBot 链路与守护进程的状态；一键启动、停止、重启，打开面板并查看日志。",
+  "author": "PluginForge",
+  "entry": "bot_console:BotConsole",
+  "icon": "robot",
+  "category": "机器人"
+}

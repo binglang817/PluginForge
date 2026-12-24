@@ -1,0 +1,9 @@
+{
+  "id": "hello-plugin",
+  "name": "Hello 动态插件",
+  "category": "示例",
+  "description": "直接放进 plugins 就能用的动态插件：zui 页面 + Python 后端。",
+  "ui": "ui.js",
+  "style": "style.css",
+  "backend": "backend.py"
+}

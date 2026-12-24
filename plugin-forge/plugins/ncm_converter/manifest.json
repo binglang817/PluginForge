@@ -1,0 +1,10 @@
+{
+  "id": "ncm-converter",
+  "name": "NCM 格式转换器",
+  "version": "1.0.0",
+  "description": "批量解密网易云 .ncm，输出 FLAC / MP3 / OGG / M4A / WAV，并写入歌曲、歌手、专辑、封面与同名歌词。",
+  "author": "PluginForge",
+  "entry": "plugin:Plugin",
+  "icon": "disc",
+  "category": "格式转换"
+}

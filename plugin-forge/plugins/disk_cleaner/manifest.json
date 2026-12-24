@@ -1,0 +1,10 @@
+{
+  "id": "disk-cleaner",
+  "name": "C 盘清理",
+  "version": "1.0.0",
+  "description": "扫描 C 盘临时文件、浏览器缓存、QQ 临时缓存、WPS/Steam 缓存、崩溃转储等，勾选后安全清理；高级项默认不勾选。",
+  "author": "PluginForge",
+  "entry": "plugin:Plugin",
+  "icon": "trash",
+  "category": "系统工具"
+}

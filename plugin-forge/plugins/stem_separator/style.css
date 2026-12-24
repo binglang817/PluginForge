@@ -1,0 +1,21 @@
+
+.two-col[data-v-7e0deb89] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; flex: 1; min-height: 0;
+}
+.col[data-v-7e0deb89] { display: flex; flex-direction: column; gap: 14px; min-height: 0;
+}
+.checks[data-v-7e0deb89] { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 8px;
+}
+.stage[data-v-7e0deb89] { min-height: 20px; margin: 4px 0 10px; color: #aaa; font-size: 12px;
+}
+.task-card[data-v-7e0deb89] { flex: none;
+}
+.log-card[data-v-7e0deb89] { display: flex; flex-direction: column; flex: 1; min-height: 320px;
+}
+.track-row[data-v-7e0deb89] { padding: 8px 0; border-bottom: 1px solid #2c2c2c;
+}
+.track-row[data-v-7e0deb89]:last-child { border-bottom: none;
+}
+.track-name[data-v-7e0deb89] { margin-bottom: 5px; font-size: 13px; color: #eee;
+}
+.audio[data-v-7e0deb89] { width: 100%; height: 32px; accent-color: #ffde00;
+}

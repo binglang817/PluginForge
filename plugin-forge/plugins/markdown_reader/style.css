@@ -1,0 +1,29 @@
+
+.toolbar[data-v-06b39118] { display: flex; align-items: center; gap: 8px; padding: 12px 14px; flex-wrap: wrap;
+}
+.path-line[data-v-06b39118] { flex: 1 1 300px; min-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #aaa; font-size: 12px;
+}
+.md-layout[data-v-06b39118] { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 14px; flex: 1; min-height: 0;
+}
+.outline[data-v-06b39118] { padding: 0; overflow: hidden;
+}
+.outline-scroll[data-v-06b39118] { width: 100%; height: 100%;
+}
+.outline-body[data-v-06b39118] { padding: 14px 22px 14px 14px;
+}
+.outline-item[data-v-06b39118] { display: block; width: 100%; border: none; background: transparent; color: #cfcfcf; text-align: left; padding: 6px 8px; border-radius: 4px; cursor: pointer; font: inherit; font-size: 13px;
+}
+.outline-item[data-v-06b39118]:hover { background: #2e2e2e; color: #ffde00;
+}
+.viewer[data-v-06b39118] { padding: 0; overflow: hidden; position: relative;
+}
+.viewer-scroll[data-v-06b39118] { width: 100%; height: 100%;
+}
+.viewer-body[data-v-06b39118] { min-height: 100%; box-sizing: border-box; padding: 18px 30px 18px 24px; display: flex; flex-direction: column;
+}
+.source-view[data-v-06b39118] { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: "Cascadia Mono", Consolas, monospace; font-size: 13px; line-height: 1.6; color: #c8c8c8;
+}
+.empty-hint[data-v-06b39118] { height: 100%; display: flex; align-items: center; justify-content: center; color: #777;
+}
+.viewer-stats[data-v-06b39118] { border-top: 1px solid #333; margin-top: 18px; padding-top: 8px; color: #777; font-size: 11px;
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Live2D 桌宠桥接",
+    "description": "把 DSH 会话状态（思考中 / 干活中 / 成功 / 出错）写到 ~/.dsh/live2d/status.json，供大肥鱼 Live2D 桌面小窗显示气泡与表情。"
+  }
+}

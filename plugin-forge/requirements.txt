@@ -1,0 +1,14 @@
+# 运行时 / 构建依赖（Windows，Python 3.10+；本项目在 3.14 验证）
+PySide6-Essentials==6.10.3
+PySide6-Addons==6.10.3      # QtWebEngine / QWebChannel：渲染实际 Vue3 + @kawayilab/zui 外壳
+numpy>=2.0
+soundfile==0.14.0
+sounddevice==0.5.6
+imageio-ffmpeg==0.8.2
+mutagen==1.48.1
+pycryptodome==4.1.0
+markdown==3.11.4
+yt-dlp==2026.12.12
+
+# 打包
+pyinstaller==6.22.3

@@ -1,0 +1,47 @@
+
+.two-col[data-v-a426f2fe] { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 14px; flex: 1; min-height: 0;
+}
+.col[data-v-a426f2fe] { display: flex; flex-direction: column; gap: 14px; min-height: 0;
+}
+.result-card[data-v-a426f2fe] { min-height: 150px;
+}
+.empty-line[data-v-a426f2fe] { color: #777; padding: 8px 0;
+}
+.result-title[data-v-a426f2fe] { font-size: 19px; font-weight: 800; margin-bottom: 4px;
+}
+.meta[data-v-a426f2fe] { color: #999; font-size: 12px; margin-bottom: 6px;
+}
+.desc-scroll[data-v-a426f2fe] { max-height: 132px; height: auto;
+}
+.parts-scroll[data-v-a426f2fe] { margin-top: 12px; border-top: 1px solid #333; padding-top: 8px; max-height: 220px; height: auto;
+}
+.desc[data-v-a426f2fe] {
+  padding-right: 24px;
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overscroll-behavior: contain;
+}
+.parts[data-v-a426f2fe] { padding-right: 24px;
+}
+.part-row[data-v-a426f2fe] { display: flex; gap: 8px; align-items: center; padding: 6px 4px; border-bottom: 1px solid #242424; cursor: pointer;
+}
+.part-index[data-v-a426f2fe] { color: #ffde00; font-family: "Cascadia Mono", Consolas, monospace; font-size: 11px;
+}
+.part-title[data-v-a426f2fe] { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px;
+}
+.grid2[data-v-a426f2fe] { display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.checks[data-v-a426f2fe] { flex-wrap: wrap; gap: 14px 22px; margin-top: 16px; padding-top: 14px; border-top: 1px solid #343434;
+}
+.cookie-hint[data-v-a426f2fe] { margin-top: 10px; padding: 7px 10px; border-left: 3px solid #ffde00; background: #191919; color: #cfcfcf; font-size: 11px; line-height: 1.55;
+}
+.cookie-file-row[data-v-a426f2fe] { margin-top: 10px;
+}
+.cookie-saved[data-v-a426f2fe] { margin-top: 8px; color: #91bc00; font-size: 11px; font-weight: 700;
+}
+.log-card[data-v-a426f2fe] { display: flex; flex-direction: column; flex: 1; min-height: 260px;
+}
+.stage[data-v-a426f2fe] { min-height: 20px; margin: 4px 0 10px; color: #aaa; font-size: 12px;
+}

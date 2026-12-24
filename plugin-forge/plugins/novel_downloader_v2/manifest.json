@@ -1,0 +1,10 @@
+{
+  "id": "novel-downloader-v2",
+  "name": "轻小说下载器 V2",
+  "version": "0.1.0",
+  "description": "从 wenku8 / linovelib 解析书籍目录，选择分卷并生成内嵌插图的 DOCX，支持断点续传。",
+  "author": "PluginForge",
+  "entry": "plugin:Plugin",
+  "icon": "book",
+  "category": "内容抓取"
+}

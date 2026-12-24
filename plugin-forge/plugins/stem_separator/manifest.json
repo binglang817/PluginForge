@@ -1,0 +1,10 @@
+{
+  "id": "stem-separator",
+  "name": "音轨分离",
+  "version": "1.0.0",
+  "description": "把歌曲拆成人声与伴奏。内置快速 DSP 模式开箱即用，也可连接本机 Demucs 输出四轨高质量分轨。",
+  "author": "PluginForge",
+  "entry": "plugin:Plugin",
+  "icon": "wave",
+  "category": "音频处理"
+}

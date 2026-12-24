@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Live2D pet bridge",
+    "description": "Writes DSH session state (thinking / working / success / error) to ~/.dsh/live2d/status.json for the Dafeiyu Live2D desktop pet."
+  }
+}

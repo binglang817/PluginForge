@@ -1,0 +1,10 @@
+{
+  "id": "bilibili-downloader",
+  "name": "Bilibili 下载器",
+  "version": "1.0.0",
+  "description": "原生重写的 B 站下载页：解析视频/分P/合集，选择清晰度，支持浏览器 Cookie、字幕和封面，使用 yt-dlp + 内置 ffmpeg。",
+  "author": "PluginForge",
+  "entry": "plugin:Plugin",
+  "icon": "play",
+  "category": "内容下载"
+}
