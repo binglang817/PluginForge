@@ -100,6 +100,11 @@
       提示：桌宠在 DSH 会话的状态会驱动气泡与表情（由 live2d-pet-bridge 写 DSH 数据目录下的 status.json）。
       这个面板通过 pet-command.json 给桌宠发命令。
     </div>
+    <div class="muted small pet-credit">
+      Live2D 资源：模型「大肥鱼 / DeepSeek-chan」 · 原画与拆分：神宫凉子 · Live2D 建模：霓虹猫_NeonNeko ·
+      <a href="https://www.bilibili.com/video/BV1KmxY66EZ3" @click.prevent="openModelSource">原始发布页（Bilibili BV1KmxY66EZ3）</a>
+      · 人设出处：@上善无形、@ZipZipPipe · Live2D Cubism Core © Live2D Inc.
+    </div>
   </div>
 </template>
 
@@ -234,6 +239,7 @@ function doSay() {
 }
 function doExpr() { cmd({ type: 'expression', name: expr.value }) }
 function doPose() { cmd({ type: 'pose', name: pose.value }) }
+function openModelSource() { window.pf.openExternal('https://www.bilibili.com/video/BV1KmxY66EZ3') }
 
 onMounted(() => { refresh(); timer = setInterval(refresh, 1500) })
 onUnmounted(() => clearInterval(timer))
@@ -275,4 +281,6 @@ onUnmounted(() => clearInterval(timer))
 .pet-dsh-card { padding: 16px 18px 18px; }
 .pet-dsh-row { display: flex; align-items: center; gap: 8px; }
 .pet-dsh-row .flex { flex: 1; min-width: 0; }
+.pet-credit { line-height: 1.7; }
+.pet-credit a { color: #ffde00; cursor: pointer; text-decoration: underline; }
 </style>

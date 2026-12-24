@@ -83,3 +83,16 @@ python -m PyInstaller --noconfirm --clean --distpath dist_backend --workpath bui
 - 界面组件库：[zui](https://interk.net/zui/)（<https://github.com/KawaYiLab/zui>）
 
 仓库中的 Live2D 模型、第三方运行时与依赖组件遵循各自附带的许可；项目整体未声明额外开源许可。
+
+## Live2D 资源来源与署名
+
+- **模型**：大肥鱼 / DeepSeek-chan
+- **原始发布**：[Bilibili BV1KmxY66EZ3](https://www.bilibili.com/video/BV1KmxY66EZ3)（UP 主：神宫凉子）
+- **原画 / 拆分 / 发布**：[神宫凉子](https://space.bilibili.com/13737731)（Kamiya Ryoko）
+- **Live2D 建模（Rigger）**：霓虹猫_NeonNeko
+- **视频编辑**：泣零7ero
+- **人设出处**：@上善无形、@ZipZipPipe（据原发布页说明）
+
+模型版权归原作者所有；完整《使用须知》见原作者发布页与压缩包。公开使用时请保留「原画/拆分：神宫凉子、Live2D 建模：霓虹猫_NeonNeko」的署名，并遵守原作者许可范围。
+
+详见 [live2d-pet-desktop/CREDITS.md](live2d-pet-desktop/CREDITS.md) 与 [Live2D 资源来源](plugin-forge/docs/Live2D资源来源.md)。运行时中的 Live2D Cubism Core（© Live2D Inc.）、PixiJS（MIT）、Electron（MIT）等第三方组件的来源与许可也记录在 CREDITS 中。
