@@ -2,6 +2,8 @@
 
 一个 Windows 桌面插件框架：**Electron 45 + Vue 3 + zui** 负责界面，**Python** 负责本地无界面后端。插件完全从 `plugins/` 目录动态加载，不需要修改主程序或重新构建即可添加。
 
+> **AI 生成说明**：本程序由 **bing_lang** 提供 prompt，**deepseek v4.1-flash 1017 及 1214** 编写。程序本体无其他功能，实际功能由插件完成；插件编写方式见 [插件开发指南](plugin-forge/docs/插件开发指南.md)，可将项目文件交给 agents 进行后续开发。
+
 ![PluginForge 主界面](plugin-forge/docs/screenshots/main-dark.png)
 
 ## 下载
