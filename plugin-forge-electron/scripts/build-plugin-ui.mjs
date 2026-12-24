@@ -21,6 +21,7 @@ const TARGETS = [
   ['markdown_reader', 'MarkdownPage.vue'],
   ['novel_downloader_v2', 'NovelV2Page.vue'],
   ['novel_downloader_v3', 'NovelV3Page.vue'],
+  ['manga_downloader', 'MangaDownloaderPage.vue'],
   ['stem_separator', 'StemPage.vue'],
   ['live2d_pet', 'Live2DPetPage.vue'],
 ]

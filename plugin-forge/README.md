@@ -32,9 +32,9 @@ Windows 桌面工具框架：**Electron 45 + Vue 3 + zui** 做界面，**Python*
 
 不需要改 `App.vue`，也不需要重新构建前端或后端：把目录放进 `<安装目录>\plugins\<dir>\`，在应用里点「重新加载」（或重启）后扫描并热加载。最小结构是 `manifest.json` + `ui.js`；可选 `style.css` 和 `backend.py`。UI 采用 **zui 组件库**（Vue 3 模板字符串，模板里可直接写 `<z-button>`、`<z-input>` 等），组件展示页：<https://interk.net/zui/>。示例见 `docs/examples/dynamic_hello_plugin`，详细格式见 [`docs\插件开发指南.md`](docs/插件开发指南.md) 第 2 节。
 
-当前安装的 8 个插件也全部采用同一套动态插件格式，各自带有 `plugins/<dir>/ui.js` + `style.css`；修改 `ui.js`、`style.css`、`manifest.json` 或 `backend.py` 后点「重新加载」生效。这些插件的页面 Vue 源码在 `renderer/src/pages`，改源码后运行 `node scripts/build-plugin-ui.mjs` 重新生成对应 `ui.js` / `style.css`。
+当前安装的 9 个插件也全部采用同一套动态插件格式，各自带有 `plugins/<dir>/ui.js` + `style.css`；修改 `ui.js`、`style.css`、`manifest.json` 或 `backend.py` 后点「重新加载」生效。这些插件的页面 Vue 源码在 `renderer/src/pages`，改源码后运行 `node scripts/build-plugin-ui.mjs` 重新生成对应 `ui.js` / `style.css`。
 
-当前仓库提供的插件包括：Bilibili 下载器、C 盘清理、Markdown 阅读器、NCM 格式转换器、轻小说下载器 V2 / V3、音轨分离、Live2D 桌宠（本体在 `plugins\live2d_pet`）。插件概念与开发方式见 [`docs\插件开发指南.md`](docs/插件开发指南.md)。
+当前仓库提供的插件包括：Bilibili 下载器、C 盘清理、Markdown 阅读器、NCM 格式转换器、轻小说下载器 V2 / V3、音轨分离、漫画下载器、Live2D 桌宠（本体在 `plugins\live2d_pet`）。插件概念与开发方式见 [`docs\插件开发指南.md`](docs/插件开发指南.md)。
 
 ## 架构
 

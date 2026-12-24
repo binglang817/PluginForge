@@ -122,6 +122,7 @@ const defaultOrder = [
   'ncm-converter',
   'novel-downloader-v2',
   'novel-downloader-v3',
+  'manga-downloader',
   'stem-separator',
 ]
 const savedOrder = useLocal('plugin_order', defaultOrder)

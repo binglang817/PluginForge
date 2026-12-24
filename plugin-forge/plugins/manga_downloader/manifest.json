@@ -1,0 +1,12 @@
+{
+  "id": "manga-downloader",
+  "name": "漫画下载器",
+  "version": "1.0.0",
+  "description": "从瓜子漫画、包子漫画搜索并下载漫画，支持选择章节，导出 CBZ 漫画包或 PDF。",
+  "author": "PluginForge",
+  "category": "内容下载",
+  "icon": "book",
+  "ui": "ui.js",
+  "style": "style.css",
+  "backend": "backend.py"
+}

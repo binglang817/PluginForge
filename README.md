@@ -10,7 +10,7 @@
 
 安装包与完整分发包见 [GitHub Releases](https://github.com/binglang817/PluginForge/releases)。
 
-- **`PluginForge.zip`**：完整分发包，内含安装程序、8 个已安装插件（含桌宠）、`live2d-pet-bridge` 与文档。
+- **`PluginForge.zip`**：完整分发包，内含安装程序、9 个已安装插件（含桌宠、漫画下载器）、`live2d-pet-bridge` 与文档。
 - **`PluginForge.1.2.0.exe`**：仅本体安装程序，不含插件。默认安装到 `C:\Program Files\PluginForge`，会请求管理员权限。
 
 安装包需要 Windows；不需要另外安装 Node.js 或 Python。
@@ -31,7 +31,7 @@
 | `plugin-forge-electron/` | Electron 主进程、preload、Vue 主界面与页面源码 |
 | `live2d-pet-desktop/` | Live2D 桌宠渲染与交互源码 |
 | `live2d-pet-bridge/` | 可选的 DeepSeek Harness 联动桥接（不属于安装包本体） |
-| `plugin-forge/plugins/` | 插件目录：Bilibili 下载器、C 盘清理、Markdown 阅读器、NCM 转换器、轻小说 V2/V3、音轨分离 |
+| `plugin-forge/plugins/` | 插件目录：Bilibili 下载器、C 盘清理、Markdown 阅读器、NCM 转换器、轻小说 V2/V3、音轨分离、漫画下载器 |
 | `plugin-forge/examples/dynamic_hello_plugin/` | 最小的动态插件示例 |
 | `plugin-forge/docs/插件开发指南.md` | 插件格式、后端 API、热加载与构建说明 |
 | `plugin-forge/docs/使用说明.txt` | 面向用户的使用说明 |
