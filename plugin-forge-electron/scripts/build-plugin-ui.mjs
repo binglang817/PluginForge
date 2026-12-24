@@ -23,7 +23,6 @@ const TARGETS = [
   ['novel_downloader_v3', 'NovelV3Page.vue'],
   ['stem_separator', 'StemPage.vue'],
   ['live2d_pet', 'Live2DPetPage.vue'],
-  ['bot_console', 'BotConsolePage.vue'],
 ]
 
 const RESERVED = new Set([

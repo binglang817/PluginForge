@@ -123,7 +123,6 @@ const defaultOrder = [
   'novel-downloader-v2',
   'novel-downloader-v3',
   'stem-separator',
-  'bot-console',
 ]
 const savedOrder = useLocal('plugin_order', defaultOrder)
 const pluginOrder = ref([

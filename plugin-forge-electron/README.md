@@ -21,7 +21,6 @@ Windows 桌面工具框架：**Electron 45 + Vue 3 + zui** 做界面，**Python*
 
 | 插件 ID | 插件目录 |
 | --- | --- |
-| `bot-console` | `bot_console` |
 | `live2d-pet` | `live2d_pet` |
 | `novel-downloader-v2` | `novel_downloader_v2` |
 
@@ -35,7 +34,7 @@ Windows 桌面工具框架：**Electron 45 + Vue 3 + zui** 做界面，**Python*
 
 当前安装的 8 个插件也全部采用同一套动态插件格式，各自带有 `plugins/<dir>/ui.js` + `style.css`；修改 `ui.js`、`style.css`、`manifest.json` 或 `backend.py` 后点「重新加载」生效。这些插件的页面 Vue 源码在 `renderer/src/pages`，改源码后运行 `node scripts/build-plugin-ui.mjs` 重新生成对应 `ui.js` / `style.css`。
 
-当前仓库提供的插件包括：Bilibili 下载器、C 盘清理、Markdown 阅读器、NCM 格式转换器、轻小说下载器 V2 / V3、音轨分离、Live2D 桌宠（本体在 `plugins\live2d_pet`）和 Bot 控制台。插件概念与开发方式见 [`docs\插件开发指南.md`](docs/插件开发指南.md)。
+当前仓库提供的插件包括：Bilibili 下载器、C 盘清理、Markdown 阅读器、NCM 格式转换器、轻小说下载器 V2 / V3、音轨分离、Live2D 桌宠（本体在 `plugins\live2d_pet`）。插件概念与开发方式见 [`docs\插件开发指南.md`](docs/插件开发指南.md)。
 
 ## 架构
 

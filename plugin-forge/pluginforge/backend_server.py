@@ -39,7 +39,7 @@ def _plugin_dir(name: str) -> Path:
 
 
 def _add_plugin_paths() -> None:
-    for name in ("ncm_converter", "novel_downloader_v2", "novel_downloader_v3", "stem_separator", "disk_cleaner", "bot_console"):
+    for name in ("ncm_converter", "novel_downloader_v2", "novel_downloader_v3", "stem_separator", "disk_cleaner"):
         path = str(_plugin_dir(name))
         if path not in sys.path:
             sys.path.insert(0, path)
@@ -66,21 +66,6 @@ def _load_audio():
     import audio_engine  # noqa: PLC0415
 
     return audio_engine
-
-
-def _bot_console():
-    import bot_console  # noqa: PLC0415
-
-    return bot_console
-
-
-def _bot_console_action(job: "Job", body: dict) -> dict:
-    action = str(body.get("action") or "").strip()
-    job.log(f"操作：{action or '(空)'}")
-    job.set_progress(20, "执行中…")
-    result = _bot_console().perform(action)
-    job.set_progress(100, "完成")
-    return result
 
 
 def _resolve_dynamic_plugin_dir_name(name: str) -> str:
@@ -1036,21 +1021,6 @@ def _make_handler():
                     "ok": True, "app": "PluginForge", "version": APP_VERSION,
                     "data_dir": str(app_data_dir()),
                 })
-            if path == "/api/bot-console/state":
-                try:
-                    return self._send_json(200, _bot_console().state())
-                except Exception as exc:  # noqa: BLE001
-                    return self._send_json(500, {"error": str(exc)})
-            if path == "/api/bot-console/log":
-                kind = (query.get("kind") or ["astrbot"])[0]
-                try:
-                    lines = int((query.get("lines") or ["200"])[0])
-                except ValueError:
-                    lines = 200
-                try:
-                    return self._send_json(200, _bot_console().read_log(kind, lines))
-                except Exception as exc:  # noqa: BLE001
-                    return self._send_json(500, {"error": str(exc)})
             if path == "/api/settings":
                 return self._send_json(200, load_settings())
             if path == "/api/cookies/bilibili":
@@ -1133,12 +1103,6 @@ def _make_handler():
                     if not source or not Path(source).is_file():
                         return self._send_json(400, {"error": "文件不存在"})
                     return self._send_json(200, _load_audio().probe_audio(source))
-                if path == "/api/bot-console/action":
-                    action = str((body or {}).get("action") or "").strip()
-                    if action not in ("start", "stop", "restart"):
-                        return self._send_json(400, {"error": "未知操作"})
-                    job = start_job("bot-console", lambda j: _bot_console_action(j, body))
-                    return self._send_json(200, {"job": job.id})
                 if path.startswith("/api/job/") and path.endswith("/cancel"):
                     job = JOBS.get(path.split("/")[3])
                     if job is None:

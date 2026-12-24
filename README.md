@@ -31,7 +31,7 @@
 | `plugin-forge-electron/` | Electron 主进程、preload、Vue 主界面与页面源码 |
 | `live2d-pet-desktop/` | Live2D 桌宠渲染与交互源码 |
 | `live2d-pet-bridge/` | 可选的 DeepSeek Harness 联动桥接（不属于安装包本体） |
-| `plugin-forge/plugins/` | 插件目录：Bilibili 下载器、C 盘清理、Markdown 阅读器、NCM 转换器、轻小说 V2/V3、音轨分离、Bot 控制台 |
+| `plugin-forge/plugins/` | 插件目录：Bilibili 下载器、C 盘清理、Markdown 阅读器、NCM 转换器、轻小说 V2/V3、音轨分离 |
 | `plugin-forge/examples/dynamic_hello_plugin/` | 最小的动态插件示例 |
 | `plugin-forge/docs/插件开发指南.md` | 插件格式、后端 API、热加载与构建说明 |
 | `plugin-forge/docs/使用说明.txt` | 面向用户的使用说明 |
