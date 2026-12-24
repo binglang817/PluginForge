@@ -9,7 +9,7 @@
 安装包与完整分发包见 [GitHub Releases](https://github.com/binglang817/PluginForge/releases)。
 
 - **`PluginForge.zip`**：完整分发包，内含安装程序、8 个已安装插件（含桌宠）、`live2d-pet-bridge` 与文档。
-- **`PluginForge 插件工坊 1.2.0 安装程序.exe`**：仅本体，不含插件。默认安装到 `C:\Program Files\PluginForge`，会请求管理员权限。
+- **`PluginForge.1.2.0.exe`**：仅本体安装程序，不含插件。默认安装到 `C:\Program Files\PluginForge`，会请求管理员权限。
 
 安装包需要 Windows；不需要另外安装 Node.js 或 Python。
 
