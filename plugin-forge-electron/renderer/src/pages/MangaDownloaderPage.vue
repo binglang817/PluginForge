@@ -127,11 +127,9 @@
             </z-scrollbar>
           </template>
         </div>
-      </div>
 
-      <div class="col">
         <div class="card">
-          <div class="card-head"><div><h3>下载设置</h3><p>每话生成一个独立文件，已存在的文件会自动跳过</p></div></div>
+          <div class="card-head"><div><h3>下载设置</h3><p>文件名：漫画名 起-止话（单话为 漫画名 N话）；PDF 可合并多话，已有文件自动跳过</p></div></div>
           <div class="field">
             <span>输出目录</span>
             <div class="row">
@@ -147,8 +145,17 @@
             </z-radio-group>
             <span class="muted small">{{ formatHint }}</span>
           </div>
+          <div v-if="format === 'pdf'" class="field">
+            <div class="row">
+              <z-input size="small" type="number" v-model="groupSize" class="group-input" :min="1" :max="50" :disabled="busy"></z-input>
+              <span class="muted small">话 / PDF（1 = 每话单独一个；最多 50）</span>
+            </div>
+          </div>
         </div>
 
+      </div>
+
+      <div class="col">
         <div class="card task-card">
           <div class="card-head"><div><h3>下载任务</h3><p>抓取章节图片并生成文件</p></div></div>
           <z-progress :percent="progress" :size="10"></z-progress>
@@ -180,6 +187,7 @@ const url = ref(useLocal('manga.last_url', ''))
 const keyword = ref('')
 const source = ref(useLocal('manga.source', 'guazi'))
 const format = ref(useLocal('manga.format', 'cbz'))
+const groupSize = ref(useLocal('manga.pdf_group_size', 1))
 const output = ref(useLocal('manga.output_dir', joinPath(dataDir(), 'output', 'manga')))
 const comic = ref(null)
 const descExpanded = ref(false)
@@ -206,7 +214,7 @@ const selectedChapters = computed(() => {
 const selectedCount = computed(() => selectedChapters.value.length)
 const formatHint = computed(() => (
   format.value === 'pdf'
-    ? 'PDF 可直接用浏览器或 PDF 阅读器打开；包子漫画的 WebP 图片会自动转为 JPEG。'
+    ? `PDF 可直接用浏览器或 PDF 阅读器打开；当前每 ${Math.max(1, Number(groupSize.value) || 1)} 话合并一个 PDF。`
     : 'CBZ 是图片 ZIP 漫画包，可用漫画阅读器或解压软件打开；保留站点原图格式。'
 ))
 
@@ -214,6 +222,7 @@ for (const [key, item] of Object.entries({
   'manga.last_url': url,
   'manga.source': source,
   'manga.format': format,
+  'manga.pdf_group_size': groupSize,
   'manga.output_dir': output,
 })) watch(item, (value) => saveLocal(key, value))
 
@@ -339,6 +348,7 @@ async function startDownload() {
       chapters: selectedChapters.value.map((c) => ({ index: c.index, title: c.title, url: c.url })),
       output_dir: output.value,
       format: format.value,
+      group_size: Number(groupSize.value) || 1,
     }, tick)
     lastFolder.value = result.folder || ''
     resultText.value = `已生成 ${result.files.length} 个文件，共 ${result.image_count} 张图片${result.skipped ? `，跳过 ${result.skipped} 个已有文件` : ''}`
@@ -389,6 +399,7 @@ function stop() {
 .chapter-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 14px; border-top: 1px solid #333; padding-top: 10px; }
 .range-row { margin-top: 8px; flex-wrap: wrap; }
 .range-input { width: 64px; flex: none; }
+.group-input { width: 66px; flex: none; }
 .chapters-scroll { max-height: 315px; height: auto; margin-top: 8px; }
 .chapters { padding-right: 20px; }
 .chapter-row { display: flex; gap: 8px; align-items: center; padding: 5px 4px; border-bottom: 1px solid #242424; cursor: pointer; font-size: 12px; }

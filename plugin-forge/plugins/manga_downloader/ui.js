@@ -390,21 +390,26 @@ const _hoisted_28 = { class: "chapters" };
 const _hoisted_29 = ["onUpdate:modelValue", "disabled"];
 const _hoisted_30 = { class: "chapter-number" };
 const _hoisted_31 = { class: "chapter-title" };
-const _hoisted_32 = { class: "col" };
-const _hoisted_33 = { class: "card" };
-const _hoisted_34 = { class: "field" };
-const _hoisted_35 = { class: "row" };
-const _hoisted_36 = { class: "field" };
-const _hoisted_37 = { class: "muted small" };
-const _hoisted_38 = { class: "card task-card" };
-const _hoisted_39 = { class: "stage" };
-const _hoisted_40 = { class: "row" };
-const _hoisted_41 = {
+const _hoisted_32 = { class: "card" };
+const _hoisted_33 = { class: "field" };
+const _hoisted_34 = { class: "row" };
+const _hoisted_35 = { class: "field" };
+const _hoisted_36 = { class: "muted small" };
+const _hoisted_37 = {
+  key: 0,
+  class: "field"
+};
+const _hoisted_38 = { class: "row" };
+const _hoisted_39 = { class: "col" };
+const _hoisted_40 = { class: "card task-card" };
+const _hoisted_41 = { class: "stage" };
+const _hoisted_42 = { class: "row" };
+const _hoisted_43 = {
   key: 0,
   class: "muted small result-text"
 };
-const _hoisted_42 = { class: "card log-card" };
-const _hoisted_43 = { class: "log" };
+const _hoisted_44 = { class: "card log-card" };
+const _hoisted_45 = { class: "log" };
 const _sfc_main = {
   __name: "MangaDownloaderPage",
   setup(__props) {
@@ -412,6 +417,7 @@ const _sfc_main = {
     const keyword = ref("");
     const source = ref(useLocal("manga.source", "guazi"));
     const format = ref(useLocal("manga.format", "cbz"));
+    const groupSize = ref(useLocal("manga.pdf_group_size", 1));
     const output = ref(useLocal("manga.output_dir", joinPath(dataDir(), "output", "manga")));
     const comic = ref(null);
     const descExpanded = ref(false);
@@ -435,11 +441,12 @@ const _sfc_main = {
       return comic.value.chapters.filter((c) => picked.value[c.index]);
     });
     const selectedCount = computed(() => selectedChapters.value.length);
-    const formatHint = computed(() => format.value === "pdf" ? "PDF 可直接用浏览器或 PDF 阅读器打开；包子漫画的 WebP 图片会自动转为 JPEG。" : "CBZ 是图片 ZIP 漫画包，可用漫画阅读器或解压软件打开；保留站点原图格式。");
+    const formatHint = computed(() => format.value === "pdf" ? `PDF 可直接用浏览器或 PDF 阅读器打开；当前每 ${Math.max(1, Number(groupSize.value) || 1)} 话合并一个 PDF。` : "CBZ 是图片 ZIP 漫画包，可用漫画阅读器或解压软件打开；保留站点原图格式。");
     for (const [key, item] of Object.entries({
       "manga.last_url": url,
       "manga.source": source,
       "manga.format": format,
+      "manga.pdf_group_size": groupSize,
       "manga.output_dir": output
     })) watch(item, (value) => saveLocal(key, value));
     function fail(error) {
@@ -553,7 +560,8 @@ const _sfc_main = {
           author: comic.value.author,
           chapters: selectedChapters.value.map((c) => ({ index: c.index, title: c.title, url: c.url })),
           output_dir: output.value,
-          format: format.value
+          format: format.value,
+          group_size: Number(groupSize.value) || 1
         }, tick);
         lastFolder.value = result.folder || "";
         resultText.value = `已生成 ${result.files.length} 个文件，共 ${result.image_count} 张图片${result.skipped ? `，跳过 ${result.skipped} 个已有文件` : ""}`;
@@ -581,7 +589,7 @@ const _sfc_main = {
       return openBlock(), createElementBlock("div", _hoisted_1, [
         createElementVNode("div", _hoisted_2, [
           createElementVNode("div", _hoisted_3, [
-            _cache[15] || (_cache[15] = createElementVNode(
+            _cache[16] || (_cache[16] = createElementVNode(
               "div",
               null,
               [
@@ -592,7 +600,7 @@ const _sfc_main = {
               /* CACHED */
             )),
             createElementVNode("div", _hoisted_4, [
-              _cache[14] || (_cache[14] = createElementVNode(
+              _cache[15] || (_cache[15] = createElementVNode(
                 "span",
                 { class: "muted small" },
                 "搜索来源",
@@ -605,7 +613,7 @@ const _sfc_main = {
               }, {
                 default: withCtx(() => [
                   createVNode(_component_z_radio_button, { value: "guazi" }, {
-                    default: withCtx(() => [..._cache[12] || (_cache[12] = [
+                    default: withCtx(() => [..._cache[13] || (_cache[13] = [
                       createTextVNode(
                         "瓜子漫画",
                         -1
@@ -616,7 +624,7 @@ const _sfc_main = {
                     /* STABLE */
                   }),
                   createVNode(_component_z_radio_button, { value: "bzmg" }, {
-                    default: withCtx(() => [..._cache[13] || (_cache[13] = [
+                    default: withCtx(() => [..._cache[14] || (_cache[14] = [
                       createTextVNode(
                         "包子漫画",
                         -1
@@ -648,7 +656,7 @@ const _sfc_main = {
               disabled: busy.value || !url.value.trim(),
               onClick: _cache[3] || (_cache[3] = ($event) => loadByUrl())
             }, {
-              default: withCtx(() => [..._cache[16] || (_cache[16] = [
+              default: withCtx(() => [..._cache[17] || (_cache[17] = [
                 createTextVNode(
                   "解析链接",
                   -1
@@ -674,7 +682,7 @@ const _sfc_main = {
               disabled: busy.value || !keyword.value.trim(),
               onClick: search
             }, {
-              default: withCtx(() => [..._cache[17] || (_cache[17] = [
+              default: withCtx(() => [..._cache[18] || (_cache[18] = [
                 createTextVNode(
                   "搜索",
                   -1
@@ -795,7 +803,7 @@ const _sfc_main = {
         createElementVNode("div", _hoisted_14, [
           createElementVNode("div", _hoisted_15, [
             createElementVNode("div", _hoisted_16, [
-              _cache[23] || (_cache[23] = createElementVNode(
+              _cache[24] || (_cache[24] = createElementVNode(
                 "div",
                 { class: "card-head" },
                 [
@@ -911,7 +919,7 @@ const _sfc_main = {
                         disabled: busy.value,
                         onClick: _cache[6] || (_cache[6] = ($event) => setAll(true))
                       }, {
-                        default: withCtx(() => [..._cache[18] || (_cache[18] = [
+                        default: withCtx(() => [..._cache[19] || (_cache[19] = [
                           createTextVNode(
                             "全选",
                             -1
@@ -926,7 +934,7 @@ const _sfc_main = {
                         disabled: busy.value,
                         onClick: _cache[7] || (_cache[7] = ($event) => setAll(false))
                       }, {
-                        default: withCtx(() => [..._cache[19] || (_cache[19] = [
+                        default: withCtx(() => [..._cache[20] || (_cache[20] = [
                           createTextVNode(
                             "全不选",
                             -1
@@ -939,7 +947,7 @@ const _sfc_main = {
                     ])
                   ]),
                   createElementVNode("div", _hoisted_27, [
-                    _cache[21] || (_cache[21] = createElementVNode(
+                    _cache[22] || (_cache[22] = createElementVNode(
                       "span",
                       { class: "muted small" },
                       "按范围选择",
@@ -954,7 +962,7 @@ const _sfc_main = {
                       class: "range-input",
                       disabled: busy.value
                     }, null, 8, ["modelValue", "disabled"]),
-                    _cache[22] || (_cache[22] = createElementVNode(
+                    _cache[23] || (_cache[23] = createElementVNode(
                       "span",
                       { class: "muted small" },
                       "到",
@@ -974,7 +982,7 @@ const _sfc_main = {
                       disabled: busy.value,
                       onClick: selectRange
                     }, {
-                      default: withCtx(() => [..._cache[20] || (_cache[20] = [
+                      default: withCtx(() => [..._cache[21] || (_cache[21] = [
                         createTextVNode(
                           "应用范围",
                           -1
@@ -1035,31 +1043,29 @@ const _sfc_main = {
                 64
                 /* STABLE_FRAGMENT */
               ))
-            ])
-          ]),
-          createElementVNode("div", _hoisted_32, [
-            createElementVNode("div", _hoisted_33, [
-              _cache[29] || (_cache[29] = createElementVNode(
+            ]),
+            createElementVNode("div", _hoisted_32, [
+              _cache[31] || (_cache[31] = createElementVNode(
                 "div",
                 { class: "card-head" },
                 [
                   createElementVNode("div", null, [
                     createElementVNode("h3", null, "下载设置"),
-                    createElementVNode("p", null, "每话生成一个独立文件，已存在的文件会自动跳过")
+                    createElementVNode("p", null, "文件名：漫画名 起-止话（单话为 漫画名 N话）；PDF 可合并多话，已有文件自动跳过")
                   ])
                 ],
                 -1
                 /* CACHED */
               )),
-              createElementVNode("div", _hoisted_34, [
-                _cache[25] || (_cache[25] = createElementVNode(
+              createElementVNode("div", _hoisted_33, [
+                _cache[26] || (_cache[26] = createElementVNode(
                   "span",
                   null,
                   "输出目录",
                   -1
                   /* CACHED */
                 )),
-                createElementVNode("div", _hoisted_35, [
+                createElementVNode("div", _hoisted_34, [
                   createVNode(_component_z_input, {
                     size: "small",
                     modelValue: output.value,
@@ -1072,7 +1078,7 @@ const _sfc_main = {
                     disabled: busy.value,
                     onClick: pickOutput
                   }, {
-                    default: withCtx(() => [..._cache[24] || (_cache[24] = [
+                    default: withCtx(() => [..._cache[25] || (_cache[25] = [
                       createTextVNode(
                         "浏览…",
                         -1
@@ -1084,8 +1090,8 @@ const _sfc_main = {
                   }, 8, ["disabled"])
                 ])
               ]),
-              createElementVNode("div", _hoisted_36, [
-                _cache[28] || (_cache[28] = createElementVNode(
+              createElementVNode("div", _hoisted_35, [
+                _cache[29] || (_cache[29] = createElementVNode(
                   "span",
                   null,
                   "输出格式",
@@ -1099,7 +1105,7 @@ const _sfc_main = {
                 }, {
                   default: withCtx(() => [
                     createVNode(_component_z_radio_button, { value: "cbz" }, {
-                      default: withCtx(() => [..._cache[26] || (_cache[26] = [
+                      default: withCtx(() => [..._cache[27] || (_cache[27] = [
                         createTextVNode(
                           "CBZ 漫画包",
                           -1
@@ -1110,7 +1116,7 @@ const _sfc_main = {
                       /* STABLE */
                     }),
                     createVNode(_component_z_radio_button, { value: "pdf" }, {
-                      default: withCtx(() => [..._cache[27] || (_cache[27] = [
+                      default: withCtx(() => [..._cache[28] || (_cache[28] = [
                         createTextVNode(
                           "PDF",
                           -1
@@ -1126,15 +1132,38 @@ const _sfc_main = {
                 }, 8, ["modelValue", "disabled"]),
                 createElementVNode(
                   "span",
-                  _hoisted_37,
+                  _hoisted_36,
                   toDisplayString(formatHint.value),
                   1
                   /* TEXT */
                 )
-              ])
-            ]),
-            createElementVNode("div", _hoisted_38, [
-              _cache[33] || (_cache[33] = createElementVNode(
+              ]),
+              format.value === "pdf" ? (openBlock(), createElementBlock("div", _hoisted_37, [
+                createElementVNode("div", _hoisted_38, [
+                  createVNode(_component_z_input, {
+                    size: "small",
+                    type: "number",
+                    modelValue: groupSize.value,
+                    "onUpdate:modelValue": _cache[12] || (_cache[12] = ($event) => groupSize.value = $event),
+                    class: "group-input",
+                    min: 1,
+                    max: 50,
+                    disabled: busy.value
+                  }, null, 8, ["modelValue", "disabled"]),
+                  _cache[30] || (_cache[30] = createElementVNode(
+                    "span",
+                    { class: "muted small" },
+                    "话 / PDF（1 = 每话单独一个；最多 50）",
+                    -1
+                    /* CACHED */
+                  ))
+                ])
+              ])) : createCommentVNode("v-if", true)
+            ])
+          ]),
+          createElementVNode("div", _hoisted_39, [
+            createElementVNode("div", _hoisted_40, [
+              _cache[35] || (_cache[35] = createElementVNode(
                 "div",
                 { class: "card-head" },
                 [
@@ -1152,12 +1181,12 @@ const _sfc_main = {
               }, null, 8, ["percent"]),
               createElementVNode(
                 "div",
-                _hoisted_39,
+                _hoisted_41,
                 toDisplayString(stage.value),
                 1
                 /* TEXT */
               ),
-              createElementVNode("div", _hoisted_40, [
+              createElementVNode("div", _hoisted_42, [
                 !busy.value ? (openBlock(), createBlock(_component_z_button, {
                   key: 0,
                   type: "warning",
@@ -1165,7 +1194,7 @@ const _sfc_main = {
                   disabled: !comic.value || !selectedCount.value,
                   onClick: startDownload
                 }, {
-                  default: withCtx(() => [..._cache[30] || (_cache[30] = [
+                  default: withCtx(() => [..._cache[32] || (_cache[32] = [
                     createTextVNode(
                       "开始下载",
                       -1
@@ -1181,7 +1210,7 @@ const _sfc_main = {
                   size: "small",
                   onClick: stop
                 }, {
-                  default: withCtx(() => [..._cache[31] || (_cache[31] = [
+                  default: withCtx(() => [..._cache[33] || (_cache[33] = [
                     createTextVNode(
                       "停止",
                       -1
@@ -1196,7 +1225,7 @@ const _sfc_main = {
                   disabled: busy.value,
                   onClick: openOutput
                 }, {
-                  default: withCtx(() => [..._cache[32] || (_cache[32] = [
+                  default: withCtx(() => [..._cache[34] || (_cache[34] = [
                     createTextVNode(
                       "打开输出",
                       -1
@@ -1209,12 +1238,12 @@ const _sfc_main = {
               ]),
               resultText.value ? (openBlock(), createElementBlock(
                 "div",
-                _hoisted_41,
+                _hoisted_43,
                 toDisplayString(resultText.value),
                 1
                 /* TEXT */
               )) : createCommentVNode("v-if", true),
-              _cache[34] || (_cache[34] = createElementVNode(
+              _cache[36] || (_cache[36] = createElementVNode(
                 "div",
                 { class: "muted small legal-note" },
                 "请仅下载你有权保存的漫画，支持原作者与正版平台。",
@@ -1222,8 +1251,8 @@ const _sfc_main = {
                 /* CACHED */
               ))
             ]),
-            createElementVNode("div", _hoisted_42, [
-              _cache[35] || (_cache[35] = createElementVNode(
+            createElementVNode("div", _hoisted_44, [
+              _cache[37] || (_cache[37] = createElementVNode(
                 "div",
                 { class: "card-head" },
                 [
@@ -1242,7 +1271,7 @@ const _sfc_main = {
                 default: withCtx(() => [
                   createElementVNode(
                     "pre",
-                    _hoisted_43,
+                    _hoisted_45,
                     toDisplayString(logs.value.join("\n") || "运行日志会显示在这里…"),
                     1
                     /* TEXT */
@@ -1258,7 +1287,7 @@ const _sfc_main = {
     };
   }
 };
-const Page = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-c4a44453"]]);
+const Page = /* @__PURE__ */ _export_sfc(_sfc_main, [["__scopeId", "data-v-dfb73bad"]]);
 export {
   Page as default
 };

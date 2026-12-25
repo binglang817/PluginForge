@@ -645,7 +645,9 @@ def _download_image(job, http: _Http, url: str, referer: str):
     raise RuntimeError(f"图片下载失败：{last_error}")
 
 
-def _download_images(job, urls: list[str], referer: str, position: int, total: int) -> list[tuple[bytes, str]]:
+def _download_images(
+    job, urls: list[str], referer: str, progress_start: float, progress_end: float, label: str
+) -> list[tuple[bytes, str]]:
     """并发抓取一章的图片；每个线程用自己的 HTTP 会话，结果仍按页码顺序返回。"""
     if not urls:
         return []
@@ -673,8 +675,8 @@ def _download_images(job, urls: list[str], referer: str, position: int, total: i
             index, image = future.result()
             results[index] = image
             done += 1
-            percent = int(((position - 1) + done / len(urls)) / total * 100)
-            job.set_progress(percent, f"第 {position}/{total} 话 · {done}/{len(urls)} 张")
+            percent = int(progress_start + (progress_end - progress_start) * done / len(urls))
+            job.set_progress(percent, f"{label} · {done}/{len(urls)} 张")
     return [results[index] for index in range(len(urls))]
 
 
@@ -817,11 +819,20 @@ def download(job, body):
     fmt = str((body or {}).get("format") or "cbz").lower()
     if fmt not in ("cbz", "pdf"):
         raise ValueError("不支持的输出格式")
+    try:
+        group_size = int((body or {}).get("group_size") or 1)
+    except (TypeError, ValueError):
+        group_size = 1
+    if fmt != "pdf":
+        group_size = 1
+    if group_size < 1 or group_size > 50:
+        raise ValueError("每册话数需在 1-50 之间")
     raw_output = str((body or {}).get("output_dir") or "").strip()
     if not raw_output:
         raise ValueError("请选择输出目录")
     output_dir = Path(raw_output).expanduser()
-    folder = output_dir / _safe_name(title)
+    # 文件名已包含漫画名和话数范围，直接输出到用户选择的输出目录。
+    folder = output_dir
     folder.mkdir(parents=True, exist_ok=True)
     chapter_numbers = []
     for position, chapter in enumerate(chapters, 1):
@@ -831,59 +842,104 @@ def download(job, body):
             chapter_numbers.append(position)
     digits = max(3, len(str(max(chapter_numbers))))
     suffix = ".cbz" if fmt == "cbz" else ".pdf"
+    entries = [
+        {"chapter": chapter, "number": chapter_numbers[index], "position": index + 1}
+        for index, chapter in enumerate(chapters)
+    ]
+    units = [entries[i:i + group_size] for i in range(0, len(entries), group_size)]
+    total_units = len(units)
     files = []
-    total = len(chapters)
     total_images = 0
     skipped = 0
     http = _Http()
     job.log(f"输出目录：{folder}")
-    job.log(f"计划下载 {total} 话，格式 {fmt.upper()}")
+    group_note = f"，每 {group_size} 话合并一个 PDF" if fmt == "pdf" and group_size > 1 else ""
+    job.log(f"计划下载 {len(chapters)} 话，格式 {fmt.upper()}{group_note}")
     try:
-        for position, chapter in enumerate(chapters, 1):
+        for unit_position, unit in enumerate(units, 1):
             if job.cancel_event.is_set():
                 raise Cancelled("已停止")
-            chapter_title = str(chapter.get("title") or f"第{position}话").strip()
-            chapter_number = chapter_numbers[position - 1]
-            name = f"{chapter_number:0{digits}d} {_safe_name(chapter_title, 70)}{suffix}"
+            first = unit[0]
+            first_title = str(first["chapter"].get("title") or f"第{first['number']}话").strip()
+            first_number = first["number"]
+            last_number = unit[-1]["number"]
+            is_group = len(unit) > 1
+            comic_part = _safe_name(title, 60)
+            if is_group:
+                unit_desc = f"第 {first_number}-{last_number} 话（共 {len(unit)} 话）"
+            else:
+                unit_desc = first_title
+            # 单话：漫画名 N话；多话合并：漫画名 起始-结束话
+            if is_group:
+                name = f"{comic_part} {first_number}-{last_number}话{suffix}"
+            else:
+                name = f"{comic_part} {first_number}话{suffix}"
             destination = folder / name
-            job.set_progress(int((position - 1) / total * 100), f"第 {position}/{total} 话：{chapter_title}")
+            unit_label = "册" if is_group else "话"
+            job.set_progress(int((unit_position - 1) / total_units * 100), f"第 {unit_position}/{total_units} {unit_label}：{unit_desc}")
             if destination.is_file() and destination.stat().st_size > 0:
                 skipped += 1
                 files.append(str(destination))
                 job.log(f"跳过已存在：{name}")
                 continue
-            job.log(f"下载：{chapter_title}")
-            urls = _chapter_images(job, http, source, str(chapter["url"]))
             tmp_dir = folder / (".tmp-" + uuid.uuid4().hex)
             tmp_dir.mkdir(parents=True, exist_ok=True)
             try:
-                images = _download_images(job, urls, str(chapter.get("url") or ""), position, total)
+                unit_images: list[tuple[bytes, str]] = []
+                for chapter_index, entry in enumerate(unit):
+                    if job.cancel_event.is_set():
+                        raise Cancelled("已停止")
+                    chapter = entry["chapter"]
+                    chapter_title = str(chapter.get("title") or f"第{entry['number']}话").strip()
+                    chapter_number = entry["number"]
+                    if is_group:
+                        job.log(f"下载：第 {chapter_number} 话 {chapter_title}")
+                    else:
+                        job.log(f"下载：{chapter_title}")
+                    urls = _chapter_images(job, http, source, str(chapter["url"]))
+                    progress_start = ((unit_position - 1) + chapter_index / len(unit)) / total_units * 100
+                    progress_end = ((unit_position - 1) + (chapter_index + 1) / len(unit)) / total_units * 100
+                    stage_label = (
+                        f"第 {unit_position}/{total_units} 册 · 第 {chapter_number} 话"
+                        if is_group
+                        else f"第 {unit_position}/{total_units} 话"
+                    )
+                    images = _download_images(job, urls, str(chapter.get("url") or ""), progress_start, progress_end, stage_label)
+                    unit_images.extend(images)
+                part = folder / (name + ".part")
                 if fmt == "cbz":
-                    part = folder / (name + ".part")
-                    _write_cbz(part, images, title, chapter_title, chapter_number)
-                    os.replace(part, destination)
+                    first_chapter = first["chapter"]
+                    _write_cbz(
+                        part,
+                        unit_images,
+                        title,
+                        str(first_chapter.get("title") or first_title),
+                        first_number,
+                    )
                 else:
                     pdf_pages = []
-                    for image_index, (data, kind) in enumerate(images, 1):
+                    for image_index, (data, kind) in enumerate(unit_images, 1):
                         jpeg = _to_jpeg(data, kind, tmp_dir, f"p{image_index:04d}")
                         info = _jpeg_dimensions(jpeg)
                         if not info or info[0] <= 0 or info[1] <= 0:
                             raise RuntimeError("无法读取图片尺寸，不能生成 PDF")
                         pdf_pages.append((jpeg, info[0], info[1], info[2]))
-                    part = folder / (name + ".part")
-                    _write_pdf(part, pdf_pages, chapter_title)
-                    os.replace(part, destination)
-                total_images += len(images)
+                    _write_pdf(part, pdf_pages, unit_desc)
+                os.replace(part, destination)
+                total_images += len(unit_images)
                 files.append(str(destination))
-                job.set_progress(int(position / total * 100), f"完成第 {position}/{total} 话")
-                job.log(f"完成：{name}（{len(images)} 张）")
+                job.set_progress(int(unit_position / total_units * 100), f"完成第 {unit_position}/{total_units} {unit_label}")
+                if is_group:
+                    job.log(f"完成：{name}（{len(unit)} 话 / {len(unit_images)} 张）")
+                else:
+                    job.log(f"完成：{name}（{len(unit_images)} 张）")
             finally:
                 shutil.rmtree(tmp_dir, ignore_errors=True)
         job.log(f"全部完成：{len(files)} 个文件，{total_images} 张图片，跳过 {skipped} 个已有文件")
         job.set_progress(100, "全部完成")
         return {"folder": str(folder), "files": files, "image_count": total_images, "skipped": skipped}
     except Exception:
-        # 清理当前章节的半成品（已完成的章节保留，方便再次点击下载时续传）
+        # 清理半成品；已完成的文件保留，方便再次点击下载时续传。
         for item in folder.glob("*.part"):
             try:
                 item.unlink()
